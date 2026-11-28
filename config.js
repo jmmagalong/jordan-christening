@@ -173,7 +173,7 @@ window.INVITE = {
     ninongsTitle: "Godfathers", ninongsSub: "Ninongs",
     ninangsTitle: "Godmothers", ninangsSub: "Ninangs",
     ninongs: [
-      "Gab Remolona", "Reynan Obenario", "Aris Victor Luarca", "Leuther Jamin Yap",
+      "Gab Remolona", "Reynan Obenario", "Jhay Quibuyen", "Aris Victor Luarca", "Leuther Jamin Yap",
       "Marco Pauly", "Jerry Lim", "Ralph Miguel Dorio", "RJ Concepcion",
       "Rane Ledesma", "Paul Vanta", "Romeo Cardines", "Fritz Tenio", "RVE",
       "Kurt Melendres", "RJ Magalong", "Rhon Garcia", "Jim Magalong",
