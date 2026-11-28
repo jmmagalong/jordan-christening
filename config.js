@@ -206,11 +206,11 @@ window.INVITE = {
     placeholderText: "Photo coming soon",
     photos: [
       { file: "jordan-1.jpg", caption: "Jordan Connor" },
-      { placeholder: true },
-      { placeholder: true },
-      { placeholder: true },
-      { placeholder: true },
-      { placeholder: true },
+      { file: "studio-01.jpg", caption: "Our little angel" },
+      { file: "studio-02.jpg", caption: "Pure joy" },
+      { file: "studio-03.jpg", caption: "Blessed and loved" },
+      { file: "studio-04.jpg", caption: "Concon and his teddy" },
+      { file: "studio-05.jpg", caption: "Child of God" },
     ],
   },
 
