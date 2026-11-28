@@ -307,3 +307,6 @@ p{margin:0}
   .reveal{opacity:1;transform:none}
   .sky .balloon,.sky .cloud,.sky .dove,.sky .float-bear,.sky .bubble{display:none}
 }
+
+.qr.has-img{width:min(260px,80%);height:auto;border:1px solid var(--blue-line);padding:8px;background:#fff}
+.qr.has-img img{height:auto;display:block;border-radius:10px}

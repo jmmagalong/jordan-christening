@@ -118,8 +118,8 @@
     G.items.map(function (it) {
       var top = it.image ? '<img src="' + esc(it.image) + '" alt="' + esc(it.detail || it.name) + '" loading="lazy">' : '<div class="icon-circle" style="color:' + esc(C.colors.blue) + '">' + (ICONS[it.icon] || "") + "</div>";
       return '<div class="card gift reveal">' + top + '<p class="label gname">' + esc(it.name) + "</p>" + (it.detail ? '<p class="gdet">' + esc(it.detail) + "</p>" : "") + "</div>";
-    }).join("") + '</div><div class="card reveal" style="margin-top:14px"><p class="label">' + esc(G.monetaryTitle) + "</p>" + HEART + '<p style="font-size:17px">' + esc(G.monetaryLine) + '</p><div class="qr">' +
-    (G.qrImage ? '<img src="' + esc(G.qrImage) + '" alt="QR code for monetary gifts">' : esc(G.qrPlaceholder)) + "</div></div>";
+    }).join("") + '</div><div class="card reveal" style="margin-top:14px"><p class="label">' + esc(G.monetaryTitle) + "</p>" + HEART + '<p style="font-size:17px">' + esc(G.monetaryLine) + '</p><div class="qr' + (G.qrImage ? ' has-img' : '') + '">' +
+    (G.qrImage ? '<a href="' + esc(G.qrImage) + '" target="_blank" rel="noopener"><img src="' + esc(G.qrImage) + '" alt="QR code for monetary gifts"></a>' : esc(G.qrPlaceholder)) + "</div></div>";
 
   var P = C.protocol;
   $("#protocol").innerHTML = title(P.title) + '<p class="lead reveal">' + esc(P.line) + '</p><div class="proto">' +

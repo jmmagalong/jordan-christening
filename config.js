@@ -149,8 +149,8 @@ window.INVITE = {
       { name: "Diapers", detail: "Rascals, size L–XL",            image: "images/rascals-l-xl.jpg" },
     ],
     monetaryTitle: "Monetary Gift",
-    monetaryLine: "For those who prefer to give a monetary gift for Jordan’s future needs, you may use the QR code below. Thank you for your love and generosity!",
-    qrImage: "",          // e.g. "images/qr-gcash.jpg" — leave "" to show the placeholder
+    monetaryLine: "For those who prefer to give a monetary gift for Concon’s future needs, you may scan the BDO QR code below (InstaPay accepted). Thank you for your love and generosity!",
+    qrImage: "images/qr-bdo.jpg",   // leave "" to show the placeholder
     qrPlaceholder: "QR code coming soon",
   },
 
