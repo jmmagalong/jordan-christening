@@ -36,12 +36,13 @@ After saving, refresh the page.
 * **Colours:** change the hex codes in `colors`.
 
 ### Adding the studio photos
+The gallery shows Jordan’s main photo followed by five empty “Photo coming soon” frames.
 1. Copy each photo into `photos/`, e.g. `photos/studio-01.jpg`.
-   Keep it about 1200–1600 px wide and under about 300 KB. To shrink a photo you
-   can use squoosh.app: choose MozJPEG, quality 75.
-2. In `config.js`, add a line in `gallery.photos`:
+   Keep it about 1200–1600 px wide and under about 300 KB (squoosh.app → MozJPEG, quality 75 works well).
+2. In `config.js` → `gallery.photos`, replace one `{ placeholder: true },` line with
    `{ file: "studio-01.jpg", caption: "Our little angel" },`
-   The order of the lines is the order of the slides.
+   Line order = slide order. Delete leftover `{ placeholder: true },` lines when you no longer want empty frames.
+   Empty frames can’t be tapped open; real photos open in the full-screen viewer.
 
 ### Adding the QR code for monetary gifts
 Save the QR image as `images/qr.jpg` (or `.png`), then set
@@ -93,10 +94,11 @@ which is useful while editing; music won’t start without a tap.
 
 ## Credits and licences
 
-* **Music:** “Lullaby wound up clock — Guten Abend, gut’ Nacht” (Brahms’ Lullaby,
-  wind-up music box), recorded by *stephan*. **Public domain**, from Wikimedia Commons:
-  https://commons.wikimedia.org/wiki/File:Lullaby_wound_up_clock_guten_abend_gute_nacht.ogg
-  Converted to MP3 and volume-levelled for the site.
+* **Music:** “Carefree” by **Kevin MacLeod** (incompetech.com), licensed under
+  **Creative Commons: By Attribution 3.0 (CC BY 3.0)** — https://creativecommons.org/licenses/by/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Carefree_(ISRC_USUAN1400037).mp3
+  Trimmed to the first ~2 minutes with a gentle fade-out (it loops), volume-normalised, 112 kbps MP3.
+  The credit also appears in the page footer, as the licence requires.
 * **Fonts:** Great Vibes, Marcellus and Cormorant Garamond, under the SIL Open Font
   License (Google Fonts).
 * **Gift photos:** product photos of NAN INFINIPRO HA Two (cphnmilkshop.ph) and

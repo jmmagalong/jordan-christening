@@ -81,11 +81,18 @@
     names(GP.ninongsTitle, GP.ninongsSub, GP.ninongs, "images/bear-right.jpg") + names(GP.ninangsTitle, GP.ninangsSub, GP.ninangs, "images/bear-left.jpg") + "</div>";
 
   /* ---------- gallery ---------- */
-  var GA = C.gallery, photos = (GA.photos || []).filter(function (p) { return p && p.file; });
-  if (photos.length) {
+  var GA = C.gallery, slides = (GA.photos || []).filter(function (p) { return p && (p.file || p.placeholder); });
+  var photos = slides.filter(function (p) { return p.file; });   // only real photos open in the lightbox
+  var CAM = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a3 3 0 0 1 3-3h6l3-4h12l3 4h6a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><circle cx="24" cy="25" r="7"/><path d="M36 19h2"/></svg>';
+  if (slides.length) {
+    var pi = 0;
     $("#gallery").innerHTML = title(GA.title) + '<p class="lead reveal">' + esc(GA.line) + '</p><div class="gal reveal"><button class="gal-arrow l" type="button" aria-label="Previous photo">&#8249;</button><div class="gal-track" id="galTrack">' +
-      photos.map(function (p, i) { return '<figure class="gal-item" data-i="' + i + '" role="button" tabindex="0" aria-label="Open photo ' + (i + 1) + '"><img src="' + esc(GA.folder + p.file) + '" alt="' + esc(p.caption || "Photo of Jordan") + '" loading="lazy">' + (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") + "</figure>"; }).join("") +
-      '</div><button class="gal-arrow r" type="button" aria-label="Next photo">&#8250;</button><div class="gal-dots" id="galDots">' + photos.map(function (_, i) { return '<button type="button" aria-label="Photo ' + (i + 1) + '"></button>'; }).join("") + "</div></div>";
+      slides.map(function (p, i) {
+        if (!p.file) return '<figure class="gal-item ph" aria-label="' + esc(GA.placeholderText) + '"><div class="ph-frame"><span class="ph-icon">' + CAM + '</span><span class="ph-text">' + esc(GA.placeholderText) + "</span></div><figcaption>&nbsp;</figcaption></figure>";
+        var k = pi++;
+        return '<figure class="gal-item" data-p="' + k + '" role="button" tabindex="0" aria-label="Open photo ' + (k + 1) + '"><img src="' + esc(GA.folder + p.file) + '" alt="' + esc(p.caption || "Photo of Jordan") + '" loading="lazy">' + "<figcaption>" + (p.caption ? esc(p.caption) : "&nbsp;") + "</figcaption></figure>";
+      }).join("") +
+      '</div><button class="gal-arrow r" type="button" aria-label="Next photo">&#8250;</button><div class="gal-dots" id="galDots">' + slides.map(function (_, i) { return '<button type="button" aria-label="Slide ' + (i + 1) + '"></button>'; }).join("") + "</div></div>";
   } else { $("#gallery").remove(); }
 
   /* ---------- RSVP ---------- */
@@ -219,11 +226,14 @@
 
     var lb = $("#lightbox"), lbImg = $("img", lb), lbCap = $("figcaption", lb), li = 0;
     var show = function (i) { li = (i + photos.length) % photos.length; lbImg.src = GA.folder + photos[li].file; lbImg.alt = photos[li].caption || "Photo of Jordan"; lbCap.textContent = photos[li].caption || ""; lbImg.style.animation = "none"; void lbImg.offsetWidth; lbImg.style.animation = ""; };
+    $(".lb-prev").hidden = $(".lb-next").hidden = photos.length < 2;
     var openLb = function (i) { show(i); lb.hidden = false; document.body.style.overflow = "hidden"; $(".lb-close").focus(); };
     var closeLb = function () { lb.hidden = true; document.body.style.overflow = ""; };
-    items.forEach(function (it, i) {
-      it.addEventListener("click", function () { openLb(i); });
-      it.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(i); } });
+    items.forEach(function (it) {
+      if (!it.hasAttribute("data-p")) return;            // empty frames don't open
+      var k = Number(it.getAttribute("data-p"));
+      it.addEventListener("click", function () { openLb(k); });
+      it.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(k); } });
     });
     $(".lb-close").addEventListener("click", closeLb);
     $(".lb-prev").addEventListener("click", function () { show(li - 1); });

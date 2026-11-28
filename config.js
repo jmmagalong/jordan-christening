@@ -32,10 +32,10 @@ window.INVITE = {
 
   /* ---------- Music (plays only after the envelope is tapped) ---------- */
   music: {
-    file: "music/brahms-lullaby-music-box.mp3",
+    file: "music/carefree-kevin-macleod.mp3",
     volume: 0.55, // 0 to 1
-    credit: "Music: “Lullaby wound up clock — Guten Abend, gut’ Nacht” (Brahms’ Lullaby, music box) by stephan, public domain, via Wikimedia Commons.",
-    creditUrl: "https://commons.wikimedia.org/wiki/File:Lullaby_wound_up_clock_guten_abend_gute_nacht.ogg",
+    credit: "Music: “Carefree” by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 3.0 (CC BY 3.0), via Wikimedia Commons.",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Carefree_(ISRC_USUAN1400037).mp3",
   },
 
   /* ---------- Envelope intro ---------- */
@@ -166,20 +166,25 @@ window.INVITE = {
   },
 
   /* ---------- Photo gallery ----------
-     To add a studio photo: copy it into the  photos/  folder, then add a
-     line below, e.g.  { file: "studio-01.jpg", caption: "" },
-     Tip: keep each photo around 1200–1600 px wide and under ~300 KB. */
+     Each line is one slide, in order.
+     • A real photo:   { file: "studio-01.jpg", caption: "Our little angel" },
+       (copy the photo into the  photos/  folder first; keep it around
+        1200–1600 px wide and under ~300 KB)
+     • An empty frame: { placeholder: true },
+     To add a studio photo, just replace one  { placeholder: true }  line
+     with a photo line. Empty frames can't be tapped open. */
   gallery: {
     title: { script: "Our Little", main: "Blessing" },
     line: "A few sweet moments of Jordan. Tap a photo to see it bigger.",
     folder: "photos/",
+    placeholderText: "Photo coming soon",
     photos: [
-      { file: "jordan-1.jpg",    caption: "Jordan Connor" },
-      { file: "jordan-2.jpg",    caption: "Our little blessing" },
-      { file: "jordan-4.jpg",    caption: "All in white" },
-      { file: "jordan-3.jpg",    caption: "Teddy is ready too" },
-      { file: "ninong-card.jpg", caption: "Will you be my Ninong?" },
-      { file: "ninang-card.jpg", caption: "Will you be my Ninang?" },
+      { file: "jordan-1.jpg", caption: "Jordan Connor" },
+      { placeholder: true },
+      { placeholder: true },
+      { placeholder: true },
+      { placeholder: true },
+      { placeholder: true },
     ],
   },
 
