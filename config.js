@@ -50,6 +50,8 @@ window.INVITE = {
     firstNames: "Jordan Connor",           // shown with spaced-out letters
     fullName: "Jordan Connor P. Magalong",
     shortName: "Jordan",
+    nickname: "Concon",                    // used warmly around the page
+    nicknameLine: "Baby Concon",           // shown on the cover under the full name
     coverPhoto: "images/cover-photo.jpg",
   },
   cover: {
@@ -67,8 +69,8 @@ window.INVITE = {
   },
   countdown: {
     title: { script: "The", main: "Countdown" },
-    line: "The countdown to our baby’s Baptism has begun… We can’t wait!",
-    todayLine: "Today is the day!",
+    line: "The countdown to Baby Concon’s Baptism has begun… We can’t wait!",
+    todayLine: "Today is Concon’s big day!",
     note: "December 19, 2026 · 10:00 AM (Philippine time)",
   },
 
@@ -78,19 +80,43 @@ window.INVITE = {
     ref: "Numbers 6:24–26 (NIV)",
   },
 
+  /* ---------- Schedule / timeline ----------
+     One line per moment of the day, in order. "who" is optional and shows
+     as a small tag (e.g. who should arrive). "place": "church" or "reception". */
+  schedule: {
+    title: { script: "Order of the Day", main: "Schedule" },
+    line: "Here’s how Concon’s special day will go. Kindly take note of your arrival time.",
+    churchLabel: "At the Church",
+    receptionLabel: "At the Reception",
+    items: [
+      { time: "9:30 AM",  place: "church",    who: "Godparents", title: "Godparents arrive",
+        detail: "Please arrive 30 minutes before the ceremony." },
+      { time: "10:00 AM", place: "church",    title: "Baptism ceremony begins",
+        detail: "Saint John Paul II Mission Station" },
+      { time: "11:30 AM", place: "reception", who: "Guests", title: "Guests arrive at the reception",
+        detail: "Please arrive 30 minutes before the program." },
+      { time: "12:00 NN", place: "reception", title: "Program starts",
+        detail: "One Cafe and Events Place" },
+      { time: "4:00 PM",  place: "reception", title: "Program ends",
+        detail: "Thank you for celebrating with us!" },
+    ],
+  },
+
   /* ---------- Ceremony & reception ---------- */
   locations: {
     title: { script: "The", main: "Location" },
     ceremony: {
       heading: "Ceremony",
-      time: "10:00 AM",
+      time: "Baptism starts at 10:00 AM",
+      note: "Godparents, please arrive by 9:30 AM — 30 minutes before the ceremony.",
       name: "Saint John Paul II Mission Station",
       address: "Jaime Cardinal Sin St. corner Shaw Blvd., Mandaluyong City",
       mapUrl: "https://maps.app.goo.gl/JWCT3Fr8aLALmtU56",
     },
     reception: {
       heading: "Reception",
-      time: "Following the ceremony",
+      time: "Program: 12:00 NN – 4:00 PM",
+      note: "Guests, please arrive by 11:30 AM — 30 minutes before the program.",
       name: "One Cafe and Events Place",
       address: "6th Floor, One Corporate Centre, Doña Julia Vargas Ave. corner Meralco Ave., Ortigas Center, Pasig City",
       mapUrl: "https://maps.app.goo.gl/dqfdzMFgZsiQnSYu8",
@@ -115,7 +141,7 @@ window.INVITE = {
   gifts: {
     title: { script: "A Little", main: "Gift Guide" },
     line: "Your presence is the greatest gift to us!",
-    subline: "Should you wish to bring something for Jordan, here are a few ideas.",
+    subline: "Should you wish to bring something for Baby Concon, here are a few ideas.",
     items: [
       { name: "Clothes",       icon: "clothes" },
       { name: "Learning Toys", icon: "toys" },
@@ -151,13 +177,13 @@ window.INVITE = {
       "Marco Pauly", "Jerry Lim", "Ralph Miguel Dorio", "RJ Concepcion",
       "Rane Ledesma", "Paul Vanta", "Romeo Cardines", "Fritz Tenio", "RVE",
       "Kurt Melendres", "RJ Magalong", "Rhon Garcia", "Jim Magalong",
-      "Edison Villar", "Royeth Baliuag", "Ralph Pacheco", "Sherwin Lorenzana",
+      "Edison Villar", "Royethson Baliuag", "Ralph Pacheco", "Sherwin Lorenzana",
       "John Aaron Patag", "Melvin Santiago", "Dave Cabuatan", "Rap Perico",
-      "Steve Ferrer",
+      "Steven Ferrer",
     ],
     ninangs: [
       "Joanna Mae Magalong", "Gladys Apaya", "Venus Obenario", "Michole Aban",
-      "Shin Espanol", "Donna Fer Nucum", "Lovely Peralta", "Synderella Sagun",
+      "Shin Español", "Donna Fer Nucum", "Lovely Peralta", "Synderella Sagun",
       "Sophia Magalong", "Chloe Anne Obenario", "Marianne Patricia Saludsong",
       "Blessy Anne Diego", "Marianne Joy Singco", "Elly Jane Cabalza",
       "Nikki Adelente", "Tessa Divino", "Tricia Janelle Francisco",
@@ -175,7 +201,7 @@ window.INVITE = {
      with a photo line. Empty frames can't be tapped open. */
   gallery: {
     title: { script: "Our Little", main: "Blessing" },
-    line: "A few sweet moments of Jordan. Tap a photo to see it bigger.",
+    line: "A few sweet moments of our little Concon. Tap a photo to see it bigger.",
     folder: "photos/",
     placeholderText: "Photo coming soon",
     photos: [
@@ -201,16 +227,17 @@ window.INVITE = {
     roles: ["Ninong", "Ninang", "Guest"],
     maxGuests: 10,
     thankYouTitle: "Thank you!",
-    thankYouLine: "Your RSVP has been received. Jordan can’t wait to see you!",
+    thankYouLine: "Your RSVP has been received. Concon can’t wait to see you!",
     errorLine: "Sorry, something went wrong. Please try again, or message us directly.",
   },
 
   /* ---------- Closing ---------- */
   closing: {
+    footerLine: "Made with love by Princess & JM for Baby Concon",
     title: { script: "With", main: "Love" },
-    message: "As we celebrate the beginning of Jordan’s journey of faith, we would be deeply honored to have you with us on this very special day. Your presence, love, and prayers will make this precious occasion even more meaningful to our family.",
+    message: "As we celebrate the beginning of our little Concon’s journey of faith, we would be deeply honored to have you with us on this very special day. Your presence, love, and prayers will make this precious occasion even more meaningful to our family.",
     signoff: "With love and gratitude,",
-    parents: "Princess M. Pusing & John Michael Magalong",
-    parentsLabel: "Jordan’s Parents",
+    parents: "Princess & JM",
+    parentsLabel: "Concon’s Mama & Papa",
   },
 };

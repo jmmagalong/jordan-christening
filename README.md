@@ -32,6 +32,15 @@ After saving, refresh the page.
 * **Countdown time:** `event.dateTimeISO` is `"2026-12-19T10:00:00+08:00"`. The
   `+08:00` means Philippine time, so the countdown is right for guests anywhere.
 * **Godparents:** add or remove names in `godparents.ninongs` or `godparents.ninangs`.
+* **Nickname:** `child.nickname` ("Concon") and `child.nicknameLine` ("Baby Concon", shown on the cover
+  under the full name). The nickname is also written into a few lines (countdown, schedule, gifts,
+  gallery, RSVP thank-you, closing). Search config.js for "Concon" to change them all.
+* **Schedule / timeline:** `schedule.items`, with one line per moment (time, title, detail, optional
+  `who` tag such as "Godparents" or "Guests", and `place`: "church" or "reception").
+  The arrival notes on the Ceremony and Reception cards are `locations.ceremony.note` and
+  `locations.reception.note`.
+* **Parents’ names:** `closing.parents` ("Princess & JM"), `closing.parentsLabel`, and the footer line
+  `closing.footerLine`.
 * **Section titles:** each one has a handwritten `script` word and a big `main` word.
 * **Colours:** change the hex codes in `colors`.
 
@@ -107,6 +116,9 @@ which is useful while editing; music won’t start without a tap.
 * **Watercolour baby art** and **Jordan’s photos:** the family’s own invitation artwork.
 * **Bible verse:** Numbers 6:24–26, New International Version (NIV).
 
+The baby-boy baptism characters (a peek-a-boo bear that waves, an angel bear with a cross, a teddy
+floating on blue balloons, a flying dove, bubbles, swaying bunting and a waving bear) are drawn
+as small inline SVGs in `app.js`, so they need no extra downloads.
 Animations use only transform and opacity, so they stay smooth on budget Android
 phones. If a phone has “reduce motion” turned on, the floating balloons, clouds and
 other animations are switched off.

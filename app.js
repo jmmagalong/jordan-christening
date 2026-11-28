@@ -38,17 +38,70 @@
   $("#coverName").innerHTML = C.child.firstNames.split(" ").map(function (w) { return "<span>" + esc(w) + "</span>"; }).join("");
   $("#coverName").setAttribute("aria-label", C.child.firstNames);
   $("#coverFull").textContent = C.child.fullName;
+  if (C.child.nicknameLine) $("#coverNick").innerHTML = "<i>♥</i>" + esc(C.child.nicknameLine) + "<i>♥</i>"; else $("#coverNick").remove();
   $("#coverDate").innerHTML = esc(C.event.dayLabel) + "<b>" + esc(C.event.dateLabel) + "</b>" + esc(C.event.timeLabel);
+
+  /* ---------- cute baby-boy baptism characters (inline SVG, CSS-animated) ---------- */
+  var BEAR_HEAD = '<g class="b-head"><circle cx="30" cy="26" r="13" fill="#e6cfae"/><circle cx="90" cy="26" r="13" fill="#e6cfae"/><circle cx="30" cy="26" r="7" fill="#f4e6d2"/><circle cx="90" cy="26" r="7" fill="#f4e6d2"/>' +
+    '<circle cx="60" cy="52" r="34" fill="#ecd8ba"/><ellipse cx="60" cy="65" rx="15" ry="11.5" fill="#f8eedf"/><ellipse cx="60" cy="59.5" rx="5.5" ry="4.2" fill="#6b4a33"/>' +
+    '<path d="M60 63.5v4M54.5 69q5.5 4 11 0" stroke="#6b4a33" stroke-width="2" fill="none" stroke-linecap="round"/><g class="b-eyes"><circle cx="46.5" cy="47" r="4" fill="#3b2a20"/><circle cx="73.5" cy="47" r="4" fill="#3b2a20"/><circle cx="48" cy="45.5" r="1.3" fill="#fff"/><circle cx="75" cy="45.5" r="1.3" fill="#fff"/></g>' +
+    '<circle cx="38" cy="60" r="5" fill="#f3a9a0" opacity=".35"/><circle cx="82" cy="60" r="5" fill="#f3a9a0" opacity=".35"/></g>';
+  var BOW = '<path d="M60 88l-13-7v14zM60 88l13-7v14z" fill="#8fb4da"/><circle cx="60" cy="88" r="3.6" fill="#6f9cc9"/>';
+  var BEAR_BODY = '<ellipse cx="60" cy="112" rx="27" ry="24" fill="#e6cfae"/><ellipse cx="60" cy="116" rx="15" ry="14" fill="#f4e6d2"/><ellipse cx="43" cy="134" rx="10" ry="7" fill="#e6cfae"/><ellipse cx="77" cy="134" rx="10" ry="7" fill="#e6cfae"/>';
+  var SVG = {
+    // bear peeking over a ledge and waving
+    peek: '<svg viewBox="0 0 120 112">' + BEAR_HEAD + '<g class="b-wave"><ellipse cx="100" cy="92" rx="10" ry="12" fill="#e6cfae"/><ellipse cx="100" cy="94" rx="5" ry="5" fill="#f4e6d2"/></g><ellipse cx="22" cy="96" rx="10" ry="11" fill="#e6cfae"/><rect x="0" y="100" width="120" height="12" rx="6" fill="#bcd3ea"/></svg>',
+    // angel bear with wings, halo and a little cross
+    angel: '<svg viewBox="0 0 160 160"><g class="w-l"><path d="M52 92C20 90 6 66 10 48c14 10 26 8 36 18 6 6 8 16 6 26z" fill="#fff" stroke="#bcd3ea" stroke-width="2"/><path d="M48 84c-14-2-24-10-28-20" stroke="#dbe8f4" stroke-width="2" fill="none"/></g>' +
+      '<g class="w-r"><path d="M108 92c32-2 46-26 42-44-14 10-26 8-36 18-6 6-8 16-6 26z" fill="#fff" stroke="#bcd3ea" stroke-width="2"/><path d="M112 84c14-2 24-10 28-20" stroke="#dbe8f4" stroke-width="2" fill="none"/></g>' +
+      '<g transform="translate(20 4)"><ellipse class="halo" cx="60" cy="8" rx="20" ry="5" fill="none" stroke="#e2c88f" stroke-width="3.5"/>' + BEAR_BODY + BEAR_HEAD + BOW +
+      '<g transform="translate(60 114)"><rect x="-2.5" y="-14" width="5" height="26" rx="1.5" fill="#d9b56f"/><rect x="-9" y="-7" width="18" height="5" rx="1.5" fill="#d9b56f"/></g><ellipse cx="51" cy="116" rx="7" ry="6" fill="#e6cfae"/><ellipse cx="69" cy="116" rx="7" ry="6" fill="#e6cfae"/></g></svg>',
+    // teddy floating on blue balloons
+    balloonBear: '<svg viewBox="0 0 120 200"><g class="bb-balloons"><path d="M60 100L34 52M60 100L60 40M60 100L86 52" stroke="#9fb6cc" stroke-width="1.2" fill="none"/>' +
+      '<ellipse cx="34" cy="34" rx="18" ry="22" fill="#a9c8e8"/><ellipse cx="60" cy="22" rx="18" ry="22" fill="#cfe1f3"/><ellipse cx="86" cy="34" rx="18" ry="22" fill="#8fb4da"/>' +
+      '<ellipse cx="28" cy="26" rx="4" ry="7" fill="#fff" opacity=".5"/><ellipse cx="54" cy="14" rx="4" ry="7" fill="#fff" opacity=".6"/><ellipse cx="80" cy="26" rx="4" ry="7" fill="#fff" opacity=".45"/></g>' +
+      '<g transform="translate(25 92) scale(.58)">' + BEAR_BODY + BEAR_HEAD + BOW + '<ellipse cx="60" cy="14" rx="8" ry="11" fill="#e6cfae"/></g></svg>',
+    // white dove with an olive sprig
+    dove: '<svg viewBox="0 0 120 70"><g class="d-wing-b"><path d="M58 34C46 12 30 4 14 4c8 10 14 22 28 32z" fill="#e8eff7"/></g><path d="M20 40c10-8 30-10 48-6l22-8c6-2 12 0 14 4l8 2-8 3c-2 10-12 18-30 20-22 2-40-4-54-15z" fill="#fff" stroke="#d3e1ef" stroke-width="1.5"/>' +
+      '<circle cx="100" cy="31" r="1.8" fill="#3b4a5a"/><path d="M110 32l8 2-8 2" fill="#e2c88f"/><path d="M108 40c6 6 4 12 10 14M112 46l5-2M114 51l-5 0" stroke="#8aa86a" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+      '<g class="d-wing"><path d="M62 34C54 10 40 0 22 0c8 12 12 26 26 38z" fill="#fff" stroke="#d3e1ef" stroke-width="1.5"/></g></svg>',
+    // waving bear (full body)
+    wave: '<svg viewBox="0 0 140 150"><g transform="translate(10 0)">' + BEAR_BODY + '<g class="b-arm"><ellipse cx="96" cy="84" rx="9" ry="16" fill="#e6cfae" transform="rotate(35 96 84)"/></g><ellipse cx="28" cy="110" rx="9" ry="14" fill="#e6cfae" transform="rotate(20 28 110)"/>' + BEAR_HEAD + BOW + '</g></svg>',
+  };
+  // baby-blue bunting whose flags sway
+  function bunting(n) {
+    var cols = ["#a9c8e8", "#dbe8f4", "#8fb4da", "#f1e6d2"], w = 360 / n, out = '<svg class="bunting" viewBox="0 0 360 64" aria-hidden="true"><path d="M0 6Q180 40 360 6" stroke="#c9b18f" stroke-width="1.6" fill="none"/>';
+    for (var i = 0; i < n; i++) {
+      var x = w * i + w / 2, t = x / 360, y = (1 - t) * (1 - t) * 6 + 2 * (1 - t) * t * 40 + t * t * 6;
+      out += '<g class="flag" style="animation-delay:-' + (i * 0.35).toFixed(2) + 's"><path d="M' + (x - w * 0.38).toFixed(1) + " " + (y - 1).toFixed(1) + "L" + (x + w * 0.38).toFixed(1) + " " + (y - 1).toFixed(1) + "L" + x.toFixed(1) + " " + (y + 22).toFixed(1) + 'z" fill="' + cols[i % 4] + '"/></g>';
+    }
+    return out + "</svg>";
+  }
 
   /* ---------- sections ---------- */
   var cd = C.countdown;
-  $("#countdown").innerHTML = title(cd.title) + '<p class="lead big reveal">' + esc(cd.line) + '</p><div class="cd reveal" id="cd"></div><p class="label cd-note reveal">' + esc(cd.note) + "</p>";
+  $("#countdown").innerHTML = '<div class="ch-peek" aria-hidden="true">' + SVG.peek + "</div>" + title(cd.title) + '<p class="lead big reveal">' + esc(cd.line) + '</p><div class="cd reveal" id="cd"></div><p class="label cd-note reveal">' + esc(cd.note) + "</p>";
 
-  $("#verse").innerHTML = '<div class="card verse reveal"><svg class="cross" viewBox="0 0 26 36"><path d="M13 2v32M4 11h18" stroke="' + esc(C.colors.gold) + '" stroke-width="3.5" stroke-linecap="round"/></svg><p class="q">“' + esc(C.verse.text) + '”</p><p class="label ref">' + esc(C.verse.ref) + "</p></div>";
+  $("#verse").innerHTML = '<div class="ch-angel" aria-hidden="true">' + SVG.angel + '</div><div class="card verse reveal"><svg class="cross" viewBox="0 0 26 36"><path d="M13 2v32M4 11h18" stroke="' + esc(C.colors.gold) + '" stroke-width="3.5" stroke-linecap="round"/></svg><p class="q">“' + esc(C.verse.text) + '”</p><p class="label ref">' + esc(C.verse.ref) + "</p></div>";
+
+  /* ---------- schedule / timeline ---------- */
+  var S = C.schedule;
+  if (S && S.items && S.items.length) {
+    var PICO = { church: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v5M10 4h4M5 22V12l7-5 7 5v10M3 22h18M10 22v-4a2 2 0 0 1 4 0v4"/></svg>',
+      reception: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.3 0-5.5 2.6-5.5 5.6 0 3.3 2.7 5.7 5.5 5.9 2.8-.2 5.5-2.6 5.5-5.9C17.5 5.6 15.3 3 12 3z"/><path d="M11 16h2l-1-1.5zM12 16c-1 2 1 3 0 5"/></svg>' };
+    var lastPlace = "";
+    $("#schedule").innerHTML = bunting(11) + title(S.title) + '<p class="lead reveal">' + esc(S.line) + '</p><ol class="tl">' +
+      S.items.map(function (it) {
+        var head = "";
+        if (it.place !== lastPlace) { lastPlace = it.place; head = '<li class="tl-head reveal"><span>' + esc(it.place === "church" ? S.churchLabel : S.receptionLabel) + "</span></li>"; }
+        return head + '<li class="tl-item reveal' + (it.who ? " has-who" : "") + '"><span class="tl-dot">' + (PICO[it.place] || "") + '</span><div class="tl-body"><p class="tl-time">' + esc(it.time) +
+          (it.who ? ' <span class="tl-who">' + esc(it.who) + "</span>" : "") + '</p><p class="tl-title">' + esc(it.title) + '</p><p class="tl-detail">' + esc(it.detail || "") + "</p></div></li>";
+      }).join("") + "</ol>";
+  } else { $("#schedule").remove(); }
 
   var L = C.locations;
   function place(p) {
-    return '<div class="card reveal"><p class="script">' + esc(p.heading) + '</p><p class="label">' + esc(p.time) + "</p>" + HEART +
+    return '<div class="card reveal"><p class="script">' + esc(p.heading) + '</p><p class="label">' + esc(p.time) + "</p>" + (p.note ? '<p class="place-note">' + esc(p.note) + "</p>" : "") + HEART +
       '<p class="place-name">' + esc(p.name) + '</p><p class="place-addr">' + esc(p.address) + '</p><a class="btn" href="' + esc(p.mapUrl) + '" target="_blank" rel="noopener">' + PIN + esc(L.mapButton) + "</a></div>";
   }
   $("#location").innerHTML = title(L.title) + '<div class="stack">' + place(L.ceremony) + place(L.reception) + "</div>";
@@ -61,7 +114,7 @@
     }).join("") + "</div>";
 
   var G = C.gifts;
-  $("#gifts").innerHTML = title(G.title) + '<p class="lead big reveal" style="margin-bottom:4px">' + esc(G.line) + '</p><p class="lead reveal">' + esc(G.subline) + '</p><div class="grid2">' +
+  $("#gifts").innerHTML = '<div class="ch-bb" aria-hidden="true">' + SVG.balloonBear + "</div>" + title(G.title) + '<p class="lead big reveal" style="margin-bottom:4px">' + esc(G.line) + '</p><p class="lead reveal">' + esc(G.subline) + '</p><div class="grid2">' +
     G.items.map(function (it) {
       var top = it.image ? '<img src="' + esc(it.image) + '" alt="' + esc(it.detail || it.name) + '" loading="lazy">' : '<div class="icon-circle" style="color:' + esc(C.colors.blue) + '">' + (ICONS[it.icon] || "") + "</div>";
       return '<div class="card gift reveal">' + top + '<p class="label gname">' + esc(it.name) + "</p>" + (it.detail ? '<p class="gdet">' + esc(it.detail) + "</p>" : "") + "</div>";
@@ -134,8 +187,8 @@
 
   /* ---------- closing + footer ---------- */
   var K = C.closing;
-  $("#closing").innerHTML = title(K.title) + '<p class="msg reveal">' + esc(K.message) + '</p><p class="reveal" style="text-align:center;font-style:italic">' + esc(K.signoff) + '</p><p class="sign reveal">' + esc(K.parents) + '</p><p class="label reveal" style="text-align:center">' + esc(K.parentsLabel) + '</p><img class="bears" src="images/bears.jpg" alt="" aria-hidden="true">';
-  $("#foot").innerHTML = "<p>" + esc(C.music.credit) + ' <a href="' + esc(C.music.creditUrl) + '" target="_blank" rel="noopener">Source</a></p><p>Fonts: Great Vibes, Marcellus and Cormorant Garamond (SIL Open Font License).</p><p>Made with love for ' + esc(C.child.fullName) + "</p>";
+  $("#closing").innerHTML = bunting(9) + title(K.title) + '<p class="msg reveal">' + esc(K.message) + '</p><p class="reveal" style="text-align:center;font-style:italic">' + esc(K.signoff) + '</p><p class="sign reveal">' + esc(K.parents) + '</p><p class="label reveal" style="text-align:center">' + esc(K.parentsLabel) + '</p><div class="ch-wave" aria-hidden="true">' + SVG.wave + '</div><img class="bears" src="images/bears.jpg" alt="" aria-hidden="true">';
+  $("#foot").innerHTML = "<p>" + esc(C.music.credit) + ' <a href="' + esc(C.music.creditUrl) + '" target="_blank" rel="noopener">Source</a></p><p>Fonts: Great Vibes, Marcellus and Cormorant Garamond (SIL Open Font License).</p><p>' + esc(K.footerLine || "") + "</p>";
 
   /* ---------- countdown with flipping digits ---------- */
   var target = new Date(C.event.dateTimeISO).getTime(), cdEl = $("#cd"), units = ["Days", "Hours", "Minutes", "Seconds"], last = [];
@@ -166,6 +219,11 @@
     }
     for (var s = 0; s < 9; s++) html += '<div class="fl star" style="top:' + (r() * 95) + "%;left:" + (r() * 95) + "%;animation-duration:" + (2.5 + r() * 3).toFixed(1) + "s;animation-delay:-" + (r() * 4).toFixed(1) + 's">' + svgStar(s % 2 ? "#e2c88f" : "#bcd3ea", 10 + r() * 10) + "</div>";
     for (var k = 0; k < 6; k++) html += '<div class="fl spark" style="top:' + (r() * 95) + "%;left:" + (r() * 95) + "%;animation-duration:" + (2 + r() * 2.5).toFixed(1) + "s;animation-delay:-" + (r() * 3).toFixed(1) + 's">' + svgSpark(10 + r() * 8) + "</div>";
+    if (!reduce && root.id === "sky") {
+      html += '<div class="fl dove">' + SVG.dove + "</div>";
+      html += '<div class="fl float-bear">' + SVG.balloonBear + "</div>";
+      for (var q = 0; q < 6; q++) html += '<div class="fl bubble" style="left:' + (5 + r() * 90).toFixed(0) + "%;width:" + (10 + r() * 16).toFixed(0) + "px;animation-duration:" + (12 + r() * 10).toFixed(0) + "s;animation-delay:-" + (r() * 20).toFixed(0) + 's"></div>';
+    }
     root.innerHTML = html;
   }
   addSky($(".intro-sky"), 4);
