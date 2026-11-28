@@ -143,7 +143,7 @@ window.INVITE = {
     line: "Your presence is the greatest gift to us!",
     subline: "Should you wish to bring something for Baby Concon, here are a few ideas.",
     items: [
-      { name: "Clothes",       detail: "Baby-blue or white outfits, 6–12 months",  image: "images/gift-clothes.jpg" },
+      { name: "Terno Clothes / Onesie", detail: "Matching terno sets or onesies, 6–12 months", image: "images/gift-clothes.jpg" },
       { name: "Learning Toys", detail: "Stacking rings, shape sorters, soft blocks", image: "images/gift-learning-toys.jpg" },
       { name: "Milk",    detail: "NAN INFINIPRO HA, 6–12 months", image: "images/nan-infinipro-ha.jpg" },
       { name: "Diapers", detail: "Rascals, size L–XL",            image: "images/rascals-l-xl.jpg" },

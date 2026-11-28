@@ -112,7 +112,7 @@ which is useful while editing; music won’t start without a tap.
   License (Google Fonts).
 * **Gift photos:** product photos of NAN INFINIPRO HA Two (cphnmilkshop.ph) and
   Rascals Premium Diaper Pants L / XL (babycompany.ph), used only to show which
-  products are suggested. The Clothes (`images/gift-clothes.jpg`) and Learning Toys
+  products are suggested. The Terno Clothes / Onesie (`images/gift-clothes.jpg`) and Learning Toys
   (`images/gift-learning-toys.jpg`) example photos are AI-generated for this invitation
   (no brands or logos), so there are no third-party rights to credit.
 * **Watercolour baby art** and **Jordan’s photos:** the family’s own invitation artwork.
