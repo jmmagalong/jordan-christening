@@ -1,0 +1,211 @@
+/* =====================================================================
+   JORDAN CONNOR'S CHRISTENING — ONE FILE TO EDIT EVERYTHING
+   ---------------------------------------------------------------------
+   • Change any text between the quotes "like this". Keep the quotes.
+   • Every line in a list ends with a comma.
+   • Save the file and refresh the page to see the change.
+   • Section titles have two parts: a handwritten "script" word on top and
+     a big "main" title under it.
+   • Photos go in the  photos/  folder; then add the file name to
+     "gallery" below.  Other pictures live in  images/ .
+   ===================================================================== */
+window.INVITE = {
+
+  /* ---------- Page title and link preview (Facebook / Messenger) ---------- */
+  meta: {
+    pageTitle: "Jordan Connor’s Christening • December 19, 2026",
+    description: "You’re invited to the Christening of Jordan Connor P. Magalong on Saturday, December 19, 2026 at 10:00 AM.",
+    // Link previews are set in index.html <head> (Facebook can't read
+    // JavaScript). The preview picture is images/og-preview.jpg (1200×630).
+  },
+
+  /* ---------- Colours (any CSS colour) ---------- */
+  colors: {
+    paper:     "#fbf7ee", // page background (matches the watercolour paper)
+    card:      "#fffdf8", // cards
+    blue:      "#4f7fae", // headings, buttons
+    blueSoft:  "#dbe8f4", // soft blue fills
+    blueLine:  "#bcd3ea", // borders
+    brown:     "#8a6348", // body text
+    gold:      "#c9b18f", // dividers, hearts, stars
+  },
+
+  /* ---------- Music (plays only after the envelope is tapped) ---------- */
+  music: {
+    file: "music/brahms-lullaby-music-box.mp3",
+    volume: 0.55, // 0 to 1
+    credit: "Music: “Lullaby wound up clock — Guten Abend, gut’ Nacht” (Brahms’ Lullaby, music box) by stephan, public domain, via Wikimedia Commons.",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Lullaby_wound_up_clock_guten_abend_gute_nacht.ogg",
+  },
+
+  /* ---------- Envelope intro ---------- */
+  envelope: {
+    to: "You’re invited",
+    monogram: "J",        // letter on the wax seal
+    hint: "Tap to open",
+  },
+
+  /* ---------- Cover ---------- */
+  child: {
+    firstNames: "Jordan Connor",           // shown with spaced-out letters
+    fullName: "Jordan Connor P. Magalong",
+    shortName: "Jordan",
+    coverPhoto: "images/cover-photo.jpg",
+  },
+  cover: {
+    invitedLine: "You’re invited to the",
+    eventLine: "Christening of",
+  },
+
+  /* ---------- Date & countdown ----------
+     The countdown runs to this exact moment. "+08:00" = Philippine time. */
+  event: {
+    dateTimeISO: "2026-12-19T10:00:00+08:00",
+    dayLabel: "Saturday",
+    dateLabel: "December 19, 2026",
+    timeLabel: "10:00 AM",
+  },
+  countdown: {
+    title: { script: "The", main: "Countdown" },
+    line: "The countdown to our baby’s Baptism has begun… We can’t wait!",
+    todayLine: "Today is the day!",
+    note: "December 19, 2026 · 10:00 AM (Philippine time)",
+  },
+
+  /* ---------- Bible verse ---------- */
+  verse: {
+    text: "The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you; the Lord turn his face toward you and give you peace.",
+    ref: "Numbers 6:24–26 (NIV)",
+  },
+
+  /* ---------- Ceremony & reception ---------- */
+  locations: {
+    title: { script: "The", main: "Location" },
+    ceremony: {
+      heading: "Ceremony",
+      time: "10:00 AM",
+      name: "Saint John Paul II Mission Station",
+      address: "Jaime Cardinal Sin St. corner Shaw Blvd., Mandaluyong City",
+      mapUrl: "https://maps.app.goo.gl/JWCT3Fr8aLALmtU56",
+    },
+    reception: {
+      heading: "Reception",
+      time: "Following the ceremony",
+      name: "One Cafe and Events Place",
+      address: "6th Floor, One Corporate Centre, Doña Julia Vargas Ave. corner Meralco Ave., Ortigas Center, Pasig City",
+      mapUrl: "https://maps.app.goo.gl/dqfdzMFgZsiQnSYu8",
+    },
+    mapButton: "View map",
+  },
+
+  /* ---------- Dress code ---------- */
+  dressCode: {
+    title: { script: "Our", main: "Dress Code" },
+    line: "We would be delighted if you could join us in your best semi-formal attire following our color palette.",
+    groups: [
+      { who: "For Godparents", rule: "Strictly semi-formal", colorName: "White",
+        swatches: ["#ffffff", "#f7f3ea"] },
+      { who: "For Guests", rule: "Strictly semi-formal", colorName: "Baby Blue & Shades of Brown",
+        swatches: ["#cfe1f3", "#a9c8e8", "#6f4e37", "#946b4a", "#b98d63", "#dcc09c"] },
+    ],
+  },
+
+  /* ---------- Gift guide ----------
+     icon: "clothes" or "toys" draws a little icon; image: shows a photo. */
+  gifts: {
+    title: { script: "A Little", main: "Gift Guide" },
+    line: "Your presence is the greatest gift to us!",
+    subline: "Should you wish to bring something for Jordan, here are a few ideas.",
+    items: [
+      { name: "Clothes",       icon: "clothes" },
+      { name: "Learning Toys", icon: "toys" },
+      { name: "Milk",    detail: "NAN INFINIPRO HA, 6–12 months", image: "images/nan-infinipro-ha.jpg" },
+      { name: "Diapers", detail: "Rascals, size L–XL",            image: "images/rascals-l-xl.jpg" },
+    ],
+    monetaryTitle: "Monetary Gift",
+    monetaryLine: "For those who prefer to give a monetary gift for Jordan’s future needs, you may use the QR code below. Thank you for your love and generosity!",
+    qrImage: "",          // e.g. "images/qr-gcash.jpg" — leave "" to show the placeholder
+    qrPlaceholder: "QR code coming soon",
+  },
+
+  /* ---------- Health protocol ---------- */
+  protocol: {
+    title: { script: "Health", main: "Protocol" },
+    line: "To keep our little one and all our guests safe and well, we kindly ask everyone to observe these simple protocols.",
+    items: [
+      { icon: "sanitize", text: "Please sanitize your hands" },
+      { icon: "nosmoke",  text: "No smoking or vaping" },
+      { icon: "nokiss",   text: "Please no kissing the baby" },
+      { icon: "mask",     text: "Wear a face mask if you have cold or flu-like symptoms" },
+    ],
+  },
+
+  /* ---------- Godparents ---------- */
+  godparents: {
+    title: { script: "Our Beloved", main: "Godparents" },
+    line: "With grateful hearts, we present our beloved Godparents, who will guide and support our child in faith and life.",
+    ninongsTitle: "Godfathers", ninongsSub: "Ninongs",
+    ninangsTitle: "Godmothers", ninangsSub: "Ninangs",
+    ninongs: [
+      "Gab Remolona", "Reynan Obenario", "Aris Victor Luarca", "Leuther Jamin Yap",
+      "Marco Pauly", "Jerry Lim", "Ralph Miguel Dorio", "RJ Concepcion",
+      "Rane Ledesma", "Paul Vanta", "Romeo Cardines", "Fritz Tenio", "RVE",
+      "Kurt Melendres", "RJ Magalong", "Rhon Garcia", "Jim Magalong",
+      "Edison Villar", "Royeth Baliuag", "Ralph Pacheco", "Sherwin Lorenzana",
+      "John Aaron Patag", "Melvin Santiago", "Dave Cabuatan", "Rap Perico",
+      "Steve Ferrer",
+    ],
+    ninangs: [
+      "Joanna Mae Magalong", "Gladys Apaya", "Venus Obenario", "Michole Aban",
+      "Shin Espanol", "Donna Fer Nucum", "Lovely Peralta", "Synderella Sagun",
+      "Sophia Magalong", "Chloe Anne Obenario", "Marianne Patricia Saludsong",
+      "Blessy Anne Diego", "Marianne Joy Singco", "Elly Jane Cabalza",
+      "Nikki Adelente", "Tessa Divino", "Tricia Janelle Francisco",
+      "Michaela Pusing", "Mica Pusing",
+    ],
+  },
+
+  /* ---------- Photo gallery ----------
+     To add a studio photo: copy it into the  photos/  folder, then add a
+     line below, e.g.  { file: "studio-01.jpg", caption: "" },
+     Tip: keep each photo around 1200–1600 px wide and under ~300 KB. */
+  gallery: {
+    title: { script: "Our Little", main: "Blessing" },
+    line: "A few sweet moments of Jordan. Tap a photo to see it bigger.",
+    folder: "photos/",
+    photos: [
+      { file: "jordan-1.jpg",    caption: "Jordan Connor" },
+      { file: "jordan-2.jpg",    caption: "Our little blessing" },
+      { file: "jordan-4.jpg",    caption: "All in white" },
+      { file: "jordan-3.jpg",    caption: "Teddy is ready too" },
+      { file: "ninong-card.jpg", caption: "Will you be my Ninong?" },
+      { file: "ninang-card.jpg", caption: "Will you be my Ninang?" },
+    ],
+  },
+
+  /* ---------- RSVP ----------
+     1. Set up the Google Sheet + Apps Script (see README.md and Code.gs).
+     2. Paste the Web app URL (ends in /exec) into rsvpUrl below.
+     Until rsvpUrl is filled in, the form shows "RSVP opening soon". */
+  rsvp: {
+    title: { script: "Kindly", main: "RSVP" },
+    rsvpUrl: "",
+    deadline: "",       // e.g. "December 10, 2026" → "Kindly RSVP on or before December 10, 2026"
+    line: "Please let us know if you can celebrate with us.",
+    openingSoon: "RSVP opening soon — please check back in a little while.",
+    roles: ["Ninong", "Ninang", "Guest"],
+    maxGuests: 10,
+    thankYouTitle: "Thank you!",
+    thankYouLine: "Your RSVP has been received. Jordan can’t wait to see you!",
+    errorLine: "Sorry, something went wrong. Please try again, or message us directly.",
+  },
+
+  /* ---------- Closing ---------- */
+  closing: {
+    title: { script: "With", main: "Love" },
+    message: "As we celebrate the beginning of Jordan’s journey of faith, we would be deeply honored to have you with us on this very special day. Your presence, love, and prayers will make this precious occasion even more meaningful to our family.",
+    signoff: "With love and gratitude,",
+    parents: "Princess M. Pusing & John Michael Magalong",
+    parentsLabel: "Jordan’s Parents",
+  },
+};
