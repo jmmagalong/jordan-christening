@@ -137,14 +137,14 @@ window.INVITE = {
   },
 
   /* ---------- Gift guide ----------
-     icon: "clothes" or "toys" draws a little icon; image: shows a photo. */
+     image: shows a photo (put it in images/); or use icon: "clothes" / "toys" for a drawn icon instead. */
   gifts: {
     title: { script: "A Little", main: "Gift Guide" },
     line: "Your presence is the greatest gift to us!",
     subline: "Should you wish to bring something for Baby Concon, here are a few ideas.",
     items: [
-      { name: "Clothes",       icon: "clothes" },
-      { name: "Learning Toys", icon: "toys" },
+      { name: "Clothes",       detail: "Baby-blue or white outfits, 6–12 months",  image: "images/gift-clothes.jpg" },
+      { name: "Learning Toys", detail: "Stacking rings, shape sorters, soft blocks", image: "images/gift-learning-toys.jpg" },
       { name: "Milk",    detail: "NAN INFINIPRO HA, 6–12 months", image: "images/nan-infinipro-ha.jpg" },
       { name: "Diapers", detail: "Rascals, size L–XL",            image: "images/rascals-l-xl.jpg" },
     ],
