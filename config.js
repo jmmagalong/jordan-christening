@@ -182,7 +182,7 @@ window.INVITE = {
       "Steven Ferrer",
     ],
     ninangs: [
-      "Joanna Mae Magalong", "Gladys Apaya", "Venus Obenario", "Michole Aban",
+      "Joanna Mae Magalong", "Gladys Apaya", "Venus Laborera", "Michole Aban",
       "Shin Español", "Donna Fer Nucum", "Lovely Peralta", "Synderella Sagun",
       "Sophia Magalong", "Chloe Anne Obenario", "Marianne Patricia Saludsong",
       "Blessy Anne Diego", "Marianne Joy Singco", "Elly Jane Cabalza",
