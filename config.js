@@ -220,7 +220,7 @@ window.INVITE = {
      Until rsvpUrl is filled in, the form shows "RSVP opening soon". */
   rsvp: {
     title: { script: "Kindly", main: "RSVP" },
-    rsvpUrl: "",
+    rsvpUrl: "https://script.google.com/macros/s/AKfycbwCBhHutWWOFt8isWsKRe5Jf5Ue4lmkQO1C6OqPWBbBphqzYOzsAQmruIfPlYgBxu5_/exec",
     deadline: "",       // e.g. "December 10, 2026" → "Kindly RSVP on or before December 10, 2026"
     line: "Please let us know if you can celebrate with us.",
     openingSoon: "RSVP opening soon — please check back in a little while.",
