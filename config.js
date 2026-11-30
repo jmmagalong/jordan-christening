@@ -179,7 +179,7 @@ window.INVITE = {
       "Kurt Melendres", "RJ Magalong", "Rhon Garcia", "Jim Magalong",
       "Edison Villar", "Royethson Baliuag", "Ralph Pacheco", "Sherwin Lorenzana",
       "John Aaron Patag", "Melvin Santiago", "Dave Cabuatan", "Rap Perico",
-      "Steven Ferrer",
+      "Steven Ferrer", "Tim Vidallo", "Von Pasion",
     ],
     ninangs: [
       "Joanna Mae Magalong", "Gladys Apaya", "Venus Laborera", "Michole Aban",
